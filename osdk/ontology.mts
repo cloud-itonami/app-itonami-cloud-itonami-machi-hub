@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,327 +34,327 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-cloud-itonami-machi-hub under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.BunruiTaikeiScheme",
+  displayName: "Bunrui Taikei Scheme",
+  pluralDisplayName: "Bunrui Taikei Schemes",
+  primaryKeyPropertyApiName: "schemeId",
+  titlePropertyApiName: "schemeId",
+  properties: [
+    { apiName: "schemeId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-export const objVacantSite = defineObject({
-  apiName: "VacantSite",
-  displayName: "Vacant Site",
-  pluralDisplayName: "Vacant Sites",
-  description: "A surveyed vacant house or room assessed for conversion into a micro logistics hub.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+export const objMachiHubSchemeEntry = defineObject({
+  apiName: "MachiHubSchemeEntry",
+  displayName: "MACHI-HUB Scheme Entry",
+  pluralDisplayName: "MACHI-HUB Scheme Entrys",
+  description: "Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (MACHI-HUB).",
+  primaryKeyPropertyApiName: "schemeEntryId",
+  titlePropertyApiName: "schemeEntryId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    siteCode: str(),
-    address: str(),
-    floorAreaSquareMeters: dbl(),
-    yearBuilt: int(),
-    surveyCompletedAt: ts(),
-    structuralSound: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    schemeEntryId: str(),
+    schemeCode: str(),
+    canonicalParentScheme: str(),
+    codebookDigest: str(),
+    revisionLabel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objConversionProposal = defineObject({
-  apiName: "ConversionProposal",
-  displayName: "Conversion Proposal",
-  pluralDisplayName: "Conversion Proposals",
-  description: "A formal proposal to convert a vacant site into an urban micro logistics hub, including capacity estimates and cost projections.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+export const objMachiHubConceptNode = defineObject({
+  apiName: "MachiHubConceptNode",
+  displayName: "MACHI-HUB Concept Node",
+  pluralDisplayName: "MACHI-HUB Concept Nodes",
+  description: "Deterministic classification node implementing oac.ContentAddressedArtifact.",
+  primaryKeyPropertyApiName: "conceptNodeId",
+  titlePropertyApiName: "conceptNodeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    proposalId: str(),
-    estimatedParcelCapacity: int(),
-    estimatedPickupCapacity: int(),
-    conversionCostEstimate: dbl(),
-    submittedAt: ts(),
-    isApproved: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    conceptNodeId: str(),
+    classificationCode: str(),
+    canonicalLabel: str(),
+    hierarchyDepth: int(),
+    parentConceptCode: str(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objJurisdiction = defineObject({
-  apiName: "Jurisdiction",
-  displayName: "Jurisdiction",
-  pluralDisplayName: "Jurisdictions",
-  description: "A municipality or ward whose land-use regulations govern hub conversion approvals.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+export const objMachiHubCrosswalkEdge = defineObject({
+  apiName: "MachiHubCrosswalkEdge",
+  displayName: "MACHI-HUB Crosswalk Edge",
+  pluralDisplayName: "MACHI-HUB Crosswalk Edges",
+  description: "Deterministic typed crosswalk link connecting MACHI-HUB concepts to external registries.",
+  primaryKeyPropertyApiName: "crosswalkEdgeId",
+  titlePropertyApiName: "crosswalkEdgeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    municipalityCode: str(),
-    municipalityName: str(),
-    prefecture: str(),
-    landUseZone: str(),
-    hubConversionEligible: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    crosswalkEdgeId: str(),
+    targetSchemeCode: str(),
+    targetConceptCode: str(),
+    mappingRelation: str(),
+    conceptNodeId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objHubOperator = defineObject({
-  apiName: "HubOperator",
-  displayName: "Hub Operator",
-  pluralDisplayName: "Hub Operators",
-  description: "A licensed business entity authorized to operate micro logistics hubs within a jurisdiction.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+export const objMachiHubReceipt = defineObject({
+  apiName: "MachiHubReceipt",
+  displayName: "MACHI-HUB Yataverse Receipt",
+  pluralDisplayName: "MACHI-HUB Yataverse Receipts",
+  description: "Content-addressed CARv2 / B2 persistence receipt for MACHI-HUB.",
+  primaryKeyPropertyApiName: "receiptId",
+  titlePropertyApiName: "receiptId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    operatorId: str(),
-    operatorName: str(),
-    licenseNumber: str(),
-    licenseExpiryDate: ts(),
-    activeHubCount: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    receiptId: str(),
+    rootCid: str(),
+    storageBackend: str(),
+    verifiedAt: ts(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objHubPhase = defineObject({
-  apiName: "HubPhase",
-  displayName: "Hub Phase",
-  pluralDisplayName: "Hub Phases",
-  description: "A lifecycle phase in the conversion pipeline, tracked through the StateGraph superstep loop.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    phaseName: str(),
-    phaseOrder: int(),
-    enteredAt: ts(),
-    isTerminal: bool(),
-    governorStatus: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objAuditLedgerEntry = defineObject({
-  apiName: "AuditLedgerEntry",
-  displayName: "Audit Ledger Entry",
-  pluralDisplayName: "Audit Ledger Entrys",
-  description: "An immutable record of a governance decision or state transition in the hub conversion pipeline.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    entryId: str(),
-    actionTaken: str(),
-    actorId: str(),
-    recordedAt: ts(),
-    isImmutable: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const linkSiteHasProposal = defineLink({
-  apiName: "siteHasProposal",
+export const linkSchemeToConceptNodes = defineLink({
+  apiName: "schemeToConceptNodes",
   one: {
-    object: objVacantSite,
+    object: objMachiHubSchemeEntry,
     metadata: {
-      apiName: "proposals",
-      displayName: "proposals",
-      pluralDisplayName: "proposals",
+      apiName: "conceptNodes",
+      displayName: "conceptNodes",
+      pluralDisplayName: "conceptNodes",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objConversionProposal,
+    object: objMachiHubConceptNode,
     metadata: {
-      apiName: "site",
-      displayName: "site",
-      pluralDisplayName: "site",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkProposalGovernedByJurisdiction = defineLink({
-  apiName: "proposalGovernedByJurisdiction",
+export const linkConceptToCrosswalkEdges = defineLink({
+  apiName: "conceptToCrosswalkEdges",
   one: {
-    object: objConversionProposal,
+    object: objMachiHubConceptNode,
     metadata: {
-      apiName: "governedProposals",
-      displayName: "governedProposals",
-      pluralDisplayName: "governedProposals",
+      apiName: "crosswalkEdges",
+      displayName: "crosswalkEdges",
+      pluralDisplayName: "crosswalkEdges",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objJurisdiction,
+    object: objMachiHubCrosswalkEdge,
     metadata: {
-      apiName: "governingJurisdiction",
-      displayName: "governingJurisdiction",
-      pluralDisplayName: "governingJurisdiction",
+      apiName: "sourceConcept",
+      displayName: "sourceConcept",
+      pluralDisplayName: "sourceConcept",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "conceptNodeId",
 });
 
-export const linkOperatorOwnsProposal = defineLink({
-  apiName: "operatorOwnsProposal",
+export const linkSchemeToReceipts = defineLink({
+  apiName: "schemeToReceipts",
   one: {
-    object: objHubOperator,
+    object: objMachiHubSchemeEntry,
     metadata: {
-      apiName: "submittedProposals",
-      displayName: "submittedProposals",
-      pluralDisplayName: "submittedProposals",
+      apiName: "persistenceReceipts",
+      displayName: "persistenceReceipts",
+      pluralDisplayName: "persistenceReceipts",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objConversionProposal,
+    object: objMachiHubReceipt,
     metadata: {
-      apiName: "submittingOperator",
-      displayName: "submittingOperator",
-      pluralDisplayName: "submittingOperator",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkProposalTracksPhase = defineLink({
-  apiName: "proposalTracksPhase",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "machiHubToRepositoryAnchor",
   one: {
-    object: objConversionProposal,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "phases",
-      displayName: "phases",
-      pluralDisplayName: "phases",
+      apiName: "machiHubGovernedRecords",
+      displayName: "machiHubGovernedRecords",
+      pluralDisplayName: "machiHubGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objHubPhase,
+    object: objMachiHubSchemeEntry,
     metadata: {
-      apiName: "trackedProposal",
-      displayName: "trackedProposal",
-      pluralDisplayName: "trackedProposal",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const linkPhaseRecordedInLedger = defineLink({
-  apiName: "phaseRecordedInLedger",
+export const linkToCanonicalParent = defineLink({
+  apiName: "machiHubToCanonicalParent",
   one: {
-    object: objHubPhase,
+    object: extCanonicalParent as unknown as ObjectType,
     metadata: {
-      apiName: "ledgerEntries",
-      displayName: "ledgerEntries",
-      pluralDisplayName: "ledgerEntries",
+      apiName: "machiHubSchemeItems",
+      displayName: "machiHubSchemeItems",
+      pluralDisplayName: "machiHubSchemeItems",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objAuditLedgerEntry,
+    object: objMachiHubSchemeEntry,
     metadata: {
-      apiName: "recordedPhase",
-      displayName: "recordedPhase",
-      pluralDisplayName: "recordedPhase",
+      apiName: "canonicalScheme",
+      displayName: "canonicalScheme",
+      pluralDisplayName: "canonicalScheme",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
-export const actionRegisterVacantSite = defineCreateObjectAction({
-  objectType: objVacantSite,
-  apiName: "register-vacant-site",
-  displayName: "Register Vacant Site",
-  description: "Register a newly surveyed vacant property into the hub conversion pipeline, recording structural assessment and floor area.",
+export const actionConfirmTaxonomyScheme = defineCreateObjectAction({
+  objectType: objMachiHubSchemeEntry,
+  apiName: "confirm-taxonomy-scheme",
+  displayName: "Confirm Taxonomy Scheme",
+  description: "Confirm MACHI-HUB scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
-    siteCode: reqStr(),
-    address: reqStr(),
-    floorAreaSquareMeters: reqDbl(),
+    schemeEntryId: reqStr(),
+    schemeCode: reqStr(),
+    canonicalParentScheme: reqStr(),
+    codebookDigest: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -360,17 +363,17 @@ export const actionRegisterVacantSite = defineCreateObjectAction({
   },
 });
 
-export const actionSubmitConversionProposal = defineCreateObjectAction({
-  objectType: objConversionProposal,
-  apiName: "submit-conversion-proposal",
-  displayName: "Submit Conversion Proposal",
-  description: "Submit a formal conversion proposal for a vacant site, including parcel and pickup capacity estimates and cost projections.",
+export const actionRegisterConceptNode = defineCreateObjectAction({
+  objectType: objMachiHubConceptNode,
+  apiName: "register-concept-node",
+  displayName: "Register Concept Node",
+  description: "Deterministically register a MACHI-HUB concept node from the official codebook.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
-    proposalId: reqStr(),
-    estimatedParcelCapacity: reqInt(),
-    estimatedPickupCapacity: reqInt(),
+    conceptNodeId: reqStr(),
+    classificationCode: reqStr(),
+    canonicalLabel: reqStr(),
+    hierarchyDepth: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -379,74 +382,17 @@ export const actionSubmitConversionProposal = defineCreateObjectAction({
   },
 });
 
-export const actionApproveHubPhase = defineCreateObjectAction({
-  objectType: objHubPhase,
-  apiName: "approve-hub-phase",
-  displayName: "Approve Hub Phase",
-  description: "Record a governor approval for the current phase of a conversion proposal, advancing the pipeline to the next phase.",
+export const actionRecordCrosswalkEdge = defineCreateObjectAction({
+  objectType: objMachiHubCrosswalkEdge,
+  apiName: "record-crosswalk-edge",
+  displayName: "Record Crosswalk Edge",
+  description: "Record a verified crosswalk edge from MACHI-HUB.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
-    phaseName: reqStr(),
-    phaseOrder: reqInt(),
-    enteredAt: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRejectConversionProposal = defineCreateObjectAction({
-  objectType: objConversionProposal,
-  apiName: "reject-conversion-proposal",
-  displayName: "Reject Conversion Proposal",
-  description: "Mark a conversion proposal as rejected with a reason code, halting further phase progression.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    proposalId: reqStr(),
-    estimatedParcelCapacity: reqInt(),
-    estimatedPickupCapacity: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionAppendAuditEntry = defineCreateObjectAction({
-  objectType: objAuditLedgerEntry,
-  apiName: "append-audit-entry",
-  displayName: "Append Audit Entry",
-  description: "Append an immutable audit record to the ledger documenting a governance decision or state transition.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    entryId: reqStr(),
-    actionTaken: reqStr(),
-    actorId: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRenewOperatorLicense = defineCreateObjectAction({
-  objectType: objHubOperator,
-  apiName: "renew-operator-license",
-  displayName: "Renew Operator License",
-  description: "Update the license expiry date for a hub operator, confirming continued authorization to operate.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    operatorId: reqStr(),
-    operatorName: reqStr(),
-    licenseNumber: reqStr(),
+    crosswalkEdgeId: reqStr(),
+    targetSchemeCode: reqStr(),
+    targetConceptCode: reqStr(),
+    mappingRelation: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

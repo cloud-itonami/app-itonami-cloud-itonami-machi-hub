@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-machi-hub" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-machi-hu-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.machihubconversion" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.machihub" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiMachiHub" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Machi-Hub Vacant Property Conversion Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for assessing vacant houses and rooms for conversion into urban micro logistics hubs, governing the proposal lifecycle from site survey through jurisdictional approval to operational readines" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/machi-hub-conversion-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "MACHI-HUB Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "MACHI-HUB: cloud-itonami-machi-hub" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ContentAddressedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "machiHubToRepositoryAnchor",
+    "fromObject": "MachiHubSchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "machiHubToCanonicalParent",
+    "fromObject": "MachiHubSchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 8 as const;
+export const SDK_PACKAGE_NAME = "@itonami/machi-hub-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "VacantSite": "entityId",
-  "ConversionProposal": "entityId",
-  "Jurisdiction": "entityId",
-  "HubOperator": "entityId",
-  "HubPhase": "entityId",
-  "AuditLedgerEntry": "entityId"
+  "MachiHubSchemeEntry": "schemeEntryId",
+  "MachiHubConceptNode": "conceptNodeId",
+  "MachiHubCrosswalkEdge": "crosswalkEdgeId",
+  "MachiHubReceipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "register-vacant-site": {
-    "objectType": "VacantSite",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "MachiHubSchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "submit-conversion-proposal": {
-    "objectType": "ConversionProposal",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "MachiHubConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "approve-hub-phase": {
-    "objectType": "HubPhase",
-    "primaryKey": "entityId"
-  },
-  "reject-conversion-proposal": {
-    "objectType": "ConversionProposal",
-    "primaryKey": "entityId"
-  },
-  "append-audit-entry": {
-    "objectType": "AuditLedgerEntry",
-    "primaryKey": "entityId"
-  },
-  "renew-operator-license": {
-    "objectType": "HubOperator",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "MachiHubCrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

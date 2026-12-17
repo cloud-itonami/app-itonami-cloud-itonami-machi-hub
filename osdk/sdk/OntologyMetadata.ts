@@ -1,5 +1,5 @@
 export type $ExpectedClientVersion = '2.96.0';
-export const $osdkMetadata = { extraUserAgent: '@itonami/machi-hub-conversion-osdk/1' };
+export const $osdkMetadata = { extraUserAgent: '@itonami/machi-hub-osdk/1' };
 
 export const $ontologyRid = 'ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-machi-hu-v1';
 /**

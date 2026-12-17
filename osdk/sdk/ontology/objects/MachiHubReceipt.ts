@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ConversionProposal } from './ConversionProposal.js';
+import type { MachiHubSchemeEntry } from './MachiHubSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace HubOperator {
+export namespace MachiHubReceipt {
   export type PropertyKeys =
-    | 'activeHubCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'licenseExpiryDate'
-    | 'licenseNumber'
-    | 'operatorId'
-    | 'operatorName'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly submittedProposals: ConversionProposal.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<MachiHubSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveHubCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activeHubCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,12 +58,6 @@ export namespace HubOperator {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,27 +70,39 @@ export namespace HubOperator {
     /**
      *   property status: active
      *
-     *   display name: 'LicenseExpiryDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly licenseExpiryDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LicenseNumber'
+     *   display name: 'ReceiptId'
      */
-    readonly licenseNumber: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'OperatorId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly operatorId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperatorName'
+     *   display name: 'RootCid'
      */
-    readonly operatorName: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace HubOperator {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<HubOperator, HubOperator.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<MachiHubReceipt, MachiHubReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HubOperator.Props = keyof HubOperator.Props,
-  > = $Osdk.Instance<HubOperator, OPTIONS, K>;
+    K extends keyof MachiHubReceipt.Props = keyof MachiHubReceipt.Props,
+  > = $Osdk.Instance<MachiHubReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HubOperator.Props = keyof HubOperator.Props,
+    K extends keyof MachiHubReceipt.Props = keyof MachiHubReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface HubOperator extends $ObjectTypeDefinition {
+export interface MachiHubReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'HubOperator';
-  primaryKeyApiName: 'entityId';
+  apiName: 'MachiHubReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: HubOperator.ObjectSet;
-    props: HubOperator.Props;
-    linksType: HubOperator.Links;
-    strictProps: HubOperator.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'HubOperator';
-    description: 'A licensed business entity authorized to operate micro logistics hubs within a jurisdiction.';
-    displayName: 'Hub Operator';
+    objectSet: MachiHubReceipt.ObjectSet;
+    props: MachiHubReceipt.Props;
+    linksType: MachiHubReceipt.Links;
+    strictProps: MachiHubReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'MachiHubReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for MACHI-HUB.';
+    displayName: 'MACHI-HUB Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,24 @@ export interface HubOperator extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      submittedProposals: $ObjectMetadata.Link<ConversionProposal, true>;
+      schemeEntry: $ObjectMetadata.Link<MachiHubSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveHubCount'
+       *   display name: 'CanonicalTargetId'
        */
-      activeHubCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,12 +193,6 @@ export interface HubOperator extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,27 +205,39 @@ export interface HubOperator extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LicenseExpiryDate'
+       *   display name: 'OntologyVerificationState'
        */
-      licenseExpiryDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LicenseNumber'
+       *   display name: 'ReceiptId'
        */
-      licenseNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatorId'
+       *   display name: 'RepositoryAnchorId'
        */
-      operatorId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatorName'
+       *   display name: 'RootCid'
        */
-      operatorName: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface HubOperator extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.HubOperator';
+    rid: 'ri.MachiHubReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const HubOperator = {
+export const MachiHubReceipt = {
   type: 'object',
-  apiName: 'HubOperator',
+  apiName: 'MachiHubReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.HubOperator',
+    rid: 'ri.MachiHubReceipt',
   },
-} satisfies HubOperator & { internalDoNotUseMetadata: { rid: string } } as HubOperator;
+} satisfies MachiHubReceipt & { internalDoNotUseMetadata: { rid: string } } as MachiHubReceipt;
