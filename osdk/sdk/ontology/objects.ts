@@ -1,6 +1,6 @@
-export { AuditLedgerEntry } from './objects/AuditLedgerEntry.js';
-export { ConversionProposal } from './objects/ConversionProposal.js';
-export { HubOperator } from './objects/HubOperator.js';
-export { HubPhase } from './objects/HubPhase.js';
-export { Jurisdiction } from './objects/Jurisdiction.js';
-export { VacantSite } from './objects/VacantSite.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { MachiHubConceptNode } from './objects/MachiHubConceptNode.js';
+export { MachiHubCrosswalkEdge } from './objects/MachiHubCrosswalkEdge.js';
+export { MachiHubReceipt } from './objects/MachiHubReceipt.js';
+export { MachiHubSchemeEntry } from './objects/MachiHubSchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

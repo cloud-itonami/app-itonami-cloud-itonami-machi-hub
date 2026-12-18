@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ConversionProposal } from './ConversionProposal.js';
+import type { MachiHubConceptNode } from './MachiHubConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace Jurisdiction {
+export namespace MachiHubCrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hubConversionEligible'
-    | 'landUseZone'
-    | 'municipalityCode'
-    | 'municipalityName'
-    | 'prefecture'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governingJurisdiction: $SingleLinkAccessor<ConversionProposal>;
+    readonly sourceConcept: $SingleLinkAccessor<MachiHubConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,15 +58,15 @@ export namespace Jurisdiction {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +82,33 @@ export namespace Jurisdiction {
     /**
      *   property status: active
      *
-     *   display name: 'HubConversionEligible'
+     *   display name: 'MappingRelation'
      */
-    readonly hubConversionEligible: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LandUseZone'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly landUseZone: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MunicipalityCode'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly municipalityCode: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MunicipalityName'
+     *   display name: 'TargetConceptCode'
      */
-    readonly municipalityName: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Prefecture'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly prefecture: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace Jurisdiction {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<Jurisdiction, Jurisdiction.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<MachiHubCrosswalkEdge, MachiHubCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof Jurisdiction.Props = keyof Jurisdiction.Props,
-  > = $Osdk.Instance<Jurisdiction, OPTIONS, K>;
+    K extends keyof MachiHubCrosswalkEdge.Props = keyof MachiHubCrosswalkEdge.Props,
+  > = $Osdk.Instance<MachiHubCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof Jurisdiction.Props = keyof Jurisdiction.Props,
+    K extends keyof MachiHubCrosswalkEdge.Props = keyof MachiHubCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface Jurisdiction extends $ObjectTypeDefinition {
+export interface MachiHubCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'Jurisdiction';
-  primaryKeyApiName: 'entityId';
+  apiName: 'MachiHubCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: Jurisdiction.ObjectSet;
-    props: Jurisdiction.Props;
-    linksType: Jurisdiction.Links;
-    strictProps: Jurisdiction.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'Jurisdiction';
-    description: 'A municipality or ward whose land-use regulations govern hub conversion approvals.';
-    displayName: 'Jurisdiction';
+    objectSet: MachiHubCrosswalkEdge.ObjectSet;
+    props: MachiHubCrosswalkEdge.Props;
+    linksType: MachiHubCrosswalkEdge.Links;
+    strictProps: MachiHubCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'MachiHubCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting MACHI-HUB concepts to external registries.';
+    displayName: 'MACHI-HUB Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,30 @@ export interface Jurisdiction extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governingJurisdiction: $ObjectMetadata.Link<ConversionProposal, false>;
+      sourceConcept: $ObjectMetadata.Link<MachiHubConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,15 +193,15 @@ export interface Jurisdiction extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +217,33 @@ export interface Jurisdiction extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HubConversionEligible'
+       *   display name: 'MappingRelation'
        */
-      hubConversionEligible: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LandUseZone'
+       *   display name: 'OntologyVerificationState'
        */
-      landUseZone: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MunicipalityCode'
+       *   display name: 'RepositoryAnchorId'
        */
-      municipalityCode: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MunicipalityName'
+       *   display name: 'TargetConceptCode'
        */
-      municipalityName: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Prefecture'
+       *   display name: 'TargetSchemeCode'
        */
-      prefecture: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface Jurisdiction extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.Jurisdiction';
+    rid: 'ri.MachiHubCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const Jurisdiction = {
+export const MachiHubCrosswalkEdge = {
   type: 'object',
-  apiName: 'Jurisdiction',
+  apiName: 'MachiHubCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.Jurisdiction',
+    rid: 'ri.MachiHubCrosswalkEdge',
   },
-} satisfies Jurisdiction & { internalDoNotUseMetadata: { rid: string } } as Jurisdiction;
+} satisfies MachiHubCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as MachiHubCrosswalkEdge;

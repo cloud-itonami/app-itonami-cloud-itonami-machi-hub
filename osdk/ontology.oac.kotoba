@@ -2,121 +2,95 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.machihubconversion.ontology
+(ontology cloud.itonami.machihub.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :confirmed)
+  (:as-of "2026-12-17")
   (:authority "cloud-itonami/app-itonami-cloud-itonami-machi-hub")
-  (:iri-base "https://itonami.cloud/ns/machi-hub-conversion#")
+  (:iri-base "https://itonami.cloud/ns/machi-hub#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :machi-hub-conversion/VacantSite
+  (class :machi-hub/MachiHubSchemeEntry
     (:extends [:kotoba/Resource])
-    (:implements [:machi-hub-conversion/DomainGovernedArtifact])
-    (:primary-key :machi-hub-conversion/entityId)
-    (:required [:machi-hub-conversion/entityId :machi-hub-conversion/siteCode :machi-hub-conversion/address :machi-hub-conversion/floorAreaSquareMeters :machi-hub-conversion/yearBuilt :machi-hub-conversion/surveyCompletedAt :machi-hub-conversion/structuralSound])
-    (:invariant "A VacantSite must have structuralSound=true and its governing Jurisdiction must have hubConversionEligible=true before a ConversionProposal")
-    (:meaning "Enforces that a vacant site meets minimum structural and zoning criteria before a conversion proposal can be submitted."))
+    (:implements [:gov/DomainGovernedArtifact :oac/ContentAddressedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :machi-hub/schemeEntryId)
+    (:required [:machi-hub/schemeEntryId :machi-hub/schemeCode :machi-hub/canonicalParentScheme :machi-hub/codebookDigest :machi-hub/revisionLabel])
+    (:invariant "Confirmed deterministically from official codebook + itonami/ontology/oac-keisan-shushu.kotoba.")
+    (:meaning "Canonical scheme entry implementing oac.ContentAddressedArtifact (MACHI-HUB)"))
 
-  (class :machi-hub-conversion/ConversionProposal
+  (class :machi-hub/MachiHubConceptNode
     (:extends [:kotoba/Resource])
-    (:implements [:machi-hub-conversion/DomainGovernedArtifact])
-    (:primary-key :machi-hub-conversion/entityId)
-    (:required [:machi-hub-conversion/entityId :machi-hub-conversion/proposalId :machi-hub-conversion/estimatedParcelCapacity :machi-hub-conversion/estimatedPickupCapacity :machi-hub-conversion/conversionCostEstimate :machi-hub-conversion/submittedAt :machi-hub-conversion/isApproved])
-    (:invariant "A HubPhase with isTerminal=true must not have any subsequent phase with a lower phaseOrder; governorStatus must be 'pass' before advancing.")
-    (:meaning "Ensures that hub phases advance only in the defined sequential order and that terminal phases cannot be re-entered."))
+    (:implements [:gov/DomainGovernedArtifact :oac/ContentAddressedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :machi-hub/conceptNodeId)
+    (:required [:machi-hub/conceptNodeId :machi-hub/classificationCode :machi-hub/canonicalLabel :machi-hub/hierarchyDepth :machi-hub/parentConceptCode :machi-hub/schemeEntryId])
+    (:invariant "Every concept node binds to a schemeEntryId and official classificationCode.")
+    (:meaning "Individual node in MACHI-HUB hierarchy"))
 
-  (class :machi-hub-conversion/Jurisdiction
+  (class :machi-hub/MachiHubCrosswalkEdge
     (:extends [:kotoba/Resource])
-    (:implements [:machi-hub-conversion/DomainGovernedArtifact])
-    (:primary-key :machi-hub-conversion/entityId)
-    (:required [:machi-hub-conversion/entityId :machi-hub-conversion/municipalityCode :machi-hub-conversion/municipalityName :machi-hub-conversion/prefecture :machi-hub-conversion/landUseZone :machi-hub-conversion/hubConversionEligible])
-    (:invariant "HubOperator.licenseExpiryDate must be after the current timestamp at the time of proposal submission; expired operators cannot own active pr")
-    (:meaning "Validates that a HubOperator holds a current, non-expired license before being allowed to submit or operate conversion proposals."))
+    (:implements [:gov/DomainGovernedArtifact :oac/ContentAddressedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :machi-hub/crosswalkEdgeId)
+    (:required [:machi-hub/crosswalkEdgeId :machi-hub/targetSchemeCode :machi-hub/targetConceptCode :machi-hub/mappingRelation :machi-hub/conceptNodeId])
+    (:invariant "Crosswalk edges carry non-empty targetSchemeCode and explicit mappingRelation.")
+    (:meaning "Cross-scheme semantic mapping edge for MACHI-HUB"))
 
-  (class :machi-hub-conversion/HubOperator
+  (class :machi-hub/MachiHubReceipt
     (:extends [:kotoba/Resource])
-    (:implements [:machi-hub-conversion/DomainGovernedArtifact])
-    (:primary-key :machi-hub-conversion/entityId)
-    (:required [:machi-hub-conversion/entityId :machi-hub-conversion/operatorId :machi-hub-conversion/operatorName :machi-hub-conversion/licenseNumber :machi-hub-conversion/licenseExpiryDate :machi-hub-conversion/activeHubCount])
-    (:invariant "An AuditLedgerEntry with isImmutable=true must never have its actionTaken, actorId, or recordedAt fields altered after sealing.")
-    (:meaning "Guarantees that once an AuditLedgerEntry is sealed, it cannot be modified or deleted."))
+    (:implements [:gov/DomainGovernedArtifact :oac/ContentAddressedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :machi-hub/receiptId)
+    (:required [:machi-hub/receiptId :machi-hub/rootCid :machi-hub/storageBackend :machi-hub/verifiedAt :machi-hub/schemeEntryId])
+    (:invariant "r2Used=false; every receipt records a valid CIDv1 rootCid.")
+    (:meaning "Content-addressed Backblaze B2 persistence receipt for MACHI-HUB"))
 
-  (class :machi-hub-conversion/HubPhase
-    (:extends [:kotoba/Resource])
-    (:implements [:machi-hub-conversion/DomainGovernedArtifact])
-    (:primary-key :machi-hub-conversion/entityId)
-    (:required [:machi-hub-conversion/entityId :machi-hub-conversion/phaseName :machi-hub-conversion/phaseOrder :machi-hub-conversion/enteredAt :machi-hub-conversion/isTerminal :machi-hub-conversion/governorStatus])
-    (:invariant "A ConversionProposal must be linked to exactly one Jurisdiction via proposalGovernedByJurisdiction; null or multiple bindings are invalid.")
-    (:meaning "Ensures that every ConversionProposal is bound to exactly one Jurisdiction whose land-use rules apply."))
+  (relation :machi-hub/schemeToConceptNodes
+    (:from :machi-hub/MachiHubSchemeEntry)
+    (:to :machi-hub/MachiHubConceptNode)
+    (:foreign-key :machi-hub/schemeEntryId))
 
-  (class :machi-hub-conversion/AuditLedgerEntry
-    (:extends [:kotoba/Resource])
-    (:implements [:machi-hub-conversion/DomainGovernedArtifact])
-    (:primary-key :machi-hub-conversion/entityId)
-    (:required [:machi-hub-conversion/entityId :machi-hub-conversion/entryId :machi-hub-conversion/actionTaken :machi-hub-conversion/actorId :machi-hub-conversion/recordedAt :machi-hub-conversion/isImmutable])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "An immutable record of a governance decision or state transition in the hub conversion pipeline."))
+  (relation :machi-hub/conceptToCrosswalkEdges
+    (:from :machi-hub/MachiHubConceptNode)
+    (:to :machi-hub/MachiHubCrosswalkEdge)
+    (:foreign-key :machi-hub/conceptNodeId))
 
-  (relation :machi-hub-conversion/siteHasProposal
-    (:from :machi-hub-conversion/VacantSite)
-    (:to :machi-hub-conversion/ConversionProposal)
-    (:foreign-key :machi-hub-conversion/entityId))
+  (relation :machi-hub/schemeToReceipts
+    (:from :machi-hub/MachiHubSchemeEntry)
+    (:to :machi-hub/MachiHubReceipt)
+    (:foreign-key :machi-hub/schemeEntryId))
 
-  (relation :machi-hub-conversion/proposalGovernedByJurisdiction
-    (:from :machi-hub-conversion/ConversionProposal)
-    (:to :machi-hub-conversion/Jurisdiction)
-    (:foreign-key :machi-hub-conversion/entityId))
+  (cross-relation :machi-hub/machiHubToRepositoryAnchor
+    (:from :machi-hub/MachiHubSchemeEntry)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :machi-hub/repositoryAnchorId))
 
-  (relation :machi-hub-conversion/operatorOwnsProposal
-    (:from :machi-hub-conversion/HubOperator)
-    (:to :machi-hub-conversion/ConversionProposal)
-    (:foreign-key :machi-hub-conversion/entityId))
+  (cross-relation :machi-hub/machiHubToCanonicalParent
+    (:from :machi-hub/MachiHubSchemeEntry)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/BunruiTaikeiScheme)
+    (:foreign-key :machi-hub/canonicalTargetId))
 
-  (relation :machi-hub-conversion/proposalTracksPhase
-    (:from :machi-hub-conversion/ConversionProposal)
-    (:to :machi-hub-conversion/HubPhase)
-    (:foreign-key :machi-hub-conversion/entityId))
-
-  (relation :machi-hub-conversion/phaseRecordedInLedger
-    (:from :machi-hub-conversion/HubPhase)
-    (:to :machi-hub-conversion/AuditLedgerEntry)
-    (:foreign-key :machi-hub-conversion/entityId))
-
-  (action :machi-hub-conversion/register-vacant-site
-    (:target :machi-hub-conversion/VacantSite)
+  (action :machi-hub/confirm-taxonomy-scheme
+    (:target :machi-hub/MachiHubSchemeEntry)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Register a newly surveyed vacant property into the hub conversion pipeline, recording structural assessment and floor area."))
+    (:meaning "Confirm MACHI-HUB scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run."))
 
-  (action :machi-hub-conversion/submit-conversion-proposal
-    (:target :machi-hub-conversion/ConversionProposal)
+  (action :machi-hub/register-concept-node
+    (:target :machi-hub/MachiHubConceptNode)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Submit a formal conversion proposal for a vacant site, including parcel and pickup capacity estimates and cost projections."))
+    (:meaning "Deterministically register a MACHI-HUB concept node from the official codebook."))
 
-  (action :machi-hub-conversion/approve-hub-phase
-    (:target :machi-hub-conversion/HubPhase)
+  (action :machi-hub/record-crosswalk-edge
+    (:target :machi-hub/MachiHubCrosswalkEdge)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Record a governor approval for the current phase of a conversion proposal, advancing the pipeline to the next phase."))
-
-  (action :machi-hub-conversion/reject-conversion-proposal
-    (:target :machi-hub-conversion/ConversionProposal)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Mark a conversion proposal as rejected with a reason code, halting further phase progression."))
-
-  (action :machi-hub-conversion/append-audit-entry
-    (:target :machi-hub-conversion/AuditLedgerEntry)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Append an immutable audit record to the ledger documenting a governance decision or state transition."))
-
-  (action :machi-hub-conversion/renew-operator-license
-    (:target :machi-hub-conversion/HubOperator)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Update the license expiry date for a hub operator, confirming continued authorization to operate."))
+    (:meaning "Record a verified crosswalk edge from MACHI-HUB."))
 
 )

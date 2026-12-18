@@ -1,0 +1,60 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-cloud-itonami-machi-hub
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.machihub.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-machi-hub")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 8)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "CODE_OF_CONDUCT.md")
+    (:md/role :doc)
+    (:md/bytes 698)
+    (:md/sha256 "51c8597b7e9644582de2378e4712bb97bd0f92af6f1403da727ca22706efeab0"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "CONTRIBUTING.md")
+    (:md/role :doc)
+    (:md/bytes 1104)
+    (:md/sha256 "b3ad1a54f28aa304a875ce7858ebdf3320b55118f7bb3785e1d1598a1b30cb46"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "GOVERNANCE.md")
+    (:md/role :doc)
+    (:md/bytes 1500)
+    (:md/sha256 "d96d2ab172c64f3ac021baac0b6eef2e160b1ff206e360e2145e96d47136d00f"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 4173)
+    (:md/sha256 "0047a3c02cf7bcd29286bc2f74f47b5ccdda92dde5a105483c6c5bf173766fef"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "SECURITY.md")
+    (:md/role :doc)
+    (:md/bytes 1253)
+    (:md/sha256 "6a209907c64b42e8311d72fd0093805ba9e36f5a60907a25b822c560a01e220d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "docs/adr/0001-machi-hub-actor-layer.md")
+    (:md/role :adr)
+    (:md/bytes 1129)
+    (:md/sha256 "2cc3d575ed5b11c505ec76777e03c7f193d08139d6f30f1e872a616420f02881"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "hermes/README.md")
+    (:md/role :readme)
+    (:md/bytes 1039)
+    (:md/sha256 "77a84b9073617c298a24aa94e7240d52fe504f7c13d37d86740d19d6155d1634"))
+
+  (instance :gov/DocumentationArtifact :md/doc-8
+    (:md/path "hermes/profiles/machi-hub/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 4858)
+    (:md/sha256 "058e41c513d573954c6127c354f1bd77cb7c49fdc5ef15c3bd9497d5573e57b6"))
+
+)
